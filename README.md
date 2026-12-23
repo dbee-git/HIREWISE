@@ -31,16 +31,19 @@ indexes on pipeline foreign keys and dates.
 
 ## Run (DuckDB, default)
 ```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
+python -m venv .venv && .venv/bin/pip install -r requirements-full.txt
 .venv/bin/python -m src.rebuild          # idempotent full seed, ~1-2 min
 .venv/bin/python -m pytest tests -q     # 11 tests
 .venv/bin/streamlit run app.py          # dashboard
 .venv/bin/uvicorn api:app --reload      # API on :8000, docs at /docs
 ```
-Fresh clone with no database file: the dashboard seeds a smaller demo
-warehouse (2,000 candidates / 8,000 applications) on first load, so a
-Streamlit Community Cloud deploy works with zero setup — it is labelled
-demo-scale in the page caption. `python -m src.rebuild` builds full scale.
+Streamlit Community Cloud / fresh clone: the dashboard seeds a light demo
+sample (5,000 candidates / 500 jobs / 25,000 applications) into `/tmp` on
+first load, labelled as a demo sample in the page banner — full warehouse
+scale is 250,000 / 25,000 / 1,250,000. `requirements.txt` is the light
+Cloud install (duckdb/pandas/streamlit only); API/Postgres/tests use
+`requirements-full.txt`. `HIREWISE_DEMO_LIGHT=1` forces demo mode locally.
+`python -m src.rebuild` builds the full warehouse (unchanged).
 
 ## Run (PostgreSQL 16)
 Same migrations and analytics SQL, bulk-loaded via `COPY`. Local:

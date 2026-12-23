@@ -22,9 +22,13 @@ ORDER = ["companies", "recruiters", "candidates", "skills", "jobs", "candidate_s
          "job_skills", "applications", "interviews", "offers"]
 
 
+DEMO_SCALE = dict(n_candidates=5000, n_companies=200, n_jobs=500,
+                  n_applications=25000)  # light Streamlit Cloud demo sample
+
+
 def _data(small):
-    if small:  # demo scale: Streamlit fresh-clone seed + tests
-        return generate(n_candidates=2000, n_companies=100, n_jobs=400, n_applications=8000)
+    if small:  # demo sample only; full warehouse scale is generate() defaults
+        return generate(**DEMO_SCALE)
     return generate()  # 250k candidates / 25k jobs / 1.25M applications
 
 
@@ -66,7 +70,8 @@ def rebuild_duckdb(db_path="hirewise.duckdb", small=False):
         cur = con.execute(sql)
         return [d[0] for d in cur.description], cur.fetchall()
 
-    _write_results(counts, _analytics(query), small)
+    if not small:
+        _write_results(counts, _analytics(query), small)
     con.close()
     return counts
 
@@ -108,7 +113,8 @@ def rebuild_postgres(database_url, small=False):
                 cur.execute(sql)
                 return [d.name for d in cur.description], cur.fetchall()
 
-            _write_results(counts, _analytics(query), small)
+            if not small:
+                _write_results(counts, _analytics(query), small)
         con.commit()
     return counts
 
@@ -122,7 +128,7 @@ def rebuild(db_path="hirewise.duckdb", small=False, database_url=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default="hirewise.duckdb")
-    ap.add_argument("--small", action="store_true", help="demo scale (2k candidates)")
+    ap.add_argument("--small", action="store_true", help="light demo sample (5k candidates / 500 jobs / 25k applications)")
     ap.add_argument("--database-url", default=os.environ.get("DATABASE_URL"),
                     help="PostgreSQL URL; defaults to $DATABASE_URL. "
                          "Unset = local DuckDB file.")

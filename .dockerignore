@@ -1,5 +1,6 @@
 *
 !requirements.txt
+!requirements-full.txt
 !app.py
 !api.py
 !src/**

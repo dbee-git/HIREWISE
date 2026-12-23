@@ -20,15 +20,15 @@ def test_health(client):
     assert r.status_code == 200
     body = r.json()
     assert body["status"] == "ok" and body["db_exists"] is True
-    assert body["counts"] == {"candidates": 2000, "jobs": 400, "applications": 8000}
+    assert body["counts"] == {"candidates": 5000, "jobs": 500, "applications": 25000}
 
 
 def test_funnel(client):
     r = client.get("/funnel")
     assert r.status_code == 200
     body = r.json()
-    assert body["total_applications"] == 8000
-    assert sum(s["applications"] for s in body["all_stages"]) == 8000
+    assert body["total_applications"] == 25000
+    assert sum(s["applications"] for s in body["all_stages"]) == 25000
     assert body["hires"] > 0 and 0 < body["hire_rate_pct"] < 100
     assert [s["stage"] for s in body["active_stages"]] == [
         "applied", "screened", "interview", "offer", "hired"]
@@ -57,4 +57,4 @@ def test_source_effectiveness(client):
     rows = r.json()["by_source"]
     assert {row["source"] for row in rows} == {
         "LinkedIn", "Referral", "Job Board", "Company Site", "Agency"}
-    assert sum(row["applications"] for row in rows) == 8000
+    assert sum(row["applications"] for row in rows) == 25000

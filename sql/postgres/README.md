@@ -32,12 +32,12 @@ DATABASE_URL=postgresql://hirewise:hirewise@localhost:5432/hirewise python -m sr
 4. From this repo, load the warehouse (full scale, a couple of minutes):
 
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements-full.txt
    DATABASE_URL='postgresql://<user>:<password>@ep-xxxx.<region>.aws.neon.tech/neondb?sslmode=require' \
      python -m src.rebuild
    ```
 
-   For a quick smoke test first, add `--small` (2k candidates / 8k applications).
+   For a quick smoke test first, add `--small` (5k candidates / 25k applications demo sample).
 5. Verify in Neon's **SQL Editor** (left sidebar):
 
    ```sql

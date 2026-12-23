@@ -1,5 +1,7 @@
 # HIREWISE — Recruitment Analytics Warehouse
 
+**Live demo:** https://hirewise-qrmtrsrrbielqtvugkqyju.streamlit.app
+
 SQL-first recruitment warehouse: normalized schema, numbered migrations,
 constraints, indexes, seeded scale data, and an analytics layer answering
 real hiring questions — funnel, time-to-hire, cohorts, source effectiveness,

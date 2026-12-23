@@ -12,7 +12,7 @@ CREATE TABLE candidates (
   email VARCHAR NOT NULL UNIQUE,
   city VARCHAR NOT NULL,
   years_experience INTEGER NOT NULL CHECK (years_experience BETWEEN 0 AND 40),
-  current_role VARCHAR NOT NULL,
+  current_title VARCHAR NOT NULL,
   created_at DATE NOT NULL
 );
 CREATE TABLE skills (

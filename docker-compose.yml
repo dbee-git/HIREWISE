@@ -1,0 +1,41 @@
+# HIREWISE on real PostgreSQL 16.
+#   docker compose up -d db
+#   docker compose --profile load run --rm loader      # full 1.25M-application seed
+#   DATABASE_URL=postgresql://hirewise:hirewise@localhost:5432/hirewise \
+#     python -m src.rebuild                            # or load from the host
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hirewise
+      POSTGRES_PASSWORD: hirewise
+      POSTGRES_DB: hirewise
+    ports:
+      - "5432:5432"
+    volumes:
+      - hirewise_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hirewise -d hirewise"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # One-shot warehouse loader; not started by a plain `docker compose up`.
+  loader:
+    profiles: ["load"]
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://hirewise:hirewise@db:5432/hirewise
+    command: ["python", "-m", "src.rebuild"]
+
+  dashboard:
+    profiles: ["dashboard"]
+    build: .
+    ports:
+      - "8501:8501"
+
+volumes:
+  hirewise_pgdata:

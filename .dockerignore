@@ -1,6 +1,8 @@
 *
 !requirements.txt
 !app.py
+!api.py
 !src/**
 !sql/**
 !results/**
+**/__pycache__/

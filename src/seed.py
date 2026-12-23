@@ -18,7 +18,7 @@ SOURCE_W=[0.38,0.14,0.26,0.15,0.07]
 # source quality: referral converts best (built into generator, findings will show it)
 SOURCE_BOOST={"Referral":1.8,"Company Site":1.3,"LinkedIn":1.0,"Job Board":0.7,"Agency":0.85}
 
-def generate(n_candidates=50000,n_companies=800,n_jobs=5000,n_applications=250000,seed=42):
+def generate(n_candidates=250000,n_companies=2000,n_jobs=25000,n_applications=1250000,seed=42):
     rng=random.Random(seed); start=date(2025,1,1)
     companies=[(i+1,f"Company{i+1:04d}",rng.choice(INDUSTRIES),rng.choice(CITIES),
                 rng.choice(["1-50","51-200","201-1000","1000+"])) for i in range(n_companies)]

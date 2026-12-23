@@ -8,3 +8,6 @@
 - **Idempotent rebuild:** running twice gives same warehouse; safe to rerun after failure.
 - **DuckDB vs PostgreSQL:** same SQL dialect family; DuckDB for local analytics demo, Postgres for multi-user production (identity keys, RLS, triggers).
 - **Synthetic data:** seeded generator, labelled; findings demonstrate queries, not real hiring claims.
+- **PostgreSQL path:** `DATABASE_URL` switches the rebuild to Postgres; same migrations/analytics, bulk-loaded with COPY (fast path for 1.25M rows vs row-by-row INSERT). Verified on PostgreSQL 16; a reserved-word column (`current_role`) was caught and renamed by actually running it.
+- **API:** FastAPI endpoints execute the analytics SQL files directly, so dashboard, API and results.json can never drift apart.
+- **Demo vs full seed:** deployed dashboard auto-seeds 2k/8k demo data on first load; full 250k/1.25M rebuild is one command locally or into Neon Postgres.

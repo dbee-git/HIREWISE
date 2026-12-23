@@ -1,0 +1,836 @@
+{
+ "counts": {
+  "companies": 800,
+  "candidates": 50000,
+  "skills": 20,
+  "jobs": 5000,
+  "recruiters": 1600,
+  "applications": 250000,
+  "interviews": 73668,
+  "offers": 8769,
+  "candidate_skills": 249634,
+  "job_skills": 22483
+ },
+ "analytics": {
+  "01_funnel_conversion": [
+   {
+    "stage": "applied",
+    "at_stage": "7436",
+    "pct_of_active": "11.97"
+   },
+   {
+    "stage": "screened",
+    "at_stage": "30092",
+    "pct_of_active": "48.46"
+   },
+   {
+    "stage": "interview",
+    "at_stage": "15801",
+    "pct_of_active": "25.45"
+   },
+   {
+    "stage": "offer",
+    "at_stage": "3357",
+    "pct_of_active": "5.41"
+   },
+   {
+    "stage": "hired",
+    "at_stage": "5412",
+    "pct_of_active": "8.72"
+   }
+  ],
+  "02_time_to_hire": [
+   {
+    "department": "Product",
+    "hires": "931",
+    "avg_days": "37.8",
+    "median_days": "38.0",
+    "p90_days": "52.0"
+   },
+   {
+    "department": "Data",
+    "hires": "915",
+    "avg_days": "38.1",
+    "median_days": "38.0",
+    "p90_days": "52.0"
+   },
+   {
+    "department": "Sales",
+    "hires": "894",
+    "avg_days": "37.7",
+    "median_days": "38.0",
+    "p90_days": "51.700000000000045"
+   },
+   {
+    "department": "Design",
+    "hires": "894",
+    "avg_days": "38.2",
+    "median_days": "38.0",
+    "p90_days": "52.0"
+   },
+   {
+    "department": "Engineering",
+    "hires": "867",
+    "avg_days": "38.5",
+    "median_days": "39.0",
+    "p90_days": "52.0"
+   },
+   {
+    "department": "Operations",
+    "hires": "911",
+    "avg_days": "38.4",
+    "median_days": "39.0",
+    "p90_days": "52.0"
+   }
+  ],
+  "03_cohort_by_month": [
+   {
+    "cohort_month": "2025-01-01 00:00:00",
+    "applications": "7778",
+    "reached_interview": "793",
+    "hire_rate_pct": "2.48"
+   },
+   {
+    "cohort_month": "2025-02-01 00:00:00",
+    "applications": "18814",
+    "reached_interview": "1853",
+    "hire_rate_pct": "2.2"
+   },
+   {
+    "cohort_month": "2025-03-01 00:00:00",
+    "applications": "22513",
+    "reached_interview": "2182",
+    "hire_rate_pct": "2.03"
+   },
+   {
+    "cohort_month": "2025-04-01 00:00:00",
+    "applications": "21756",
+    "reached_interview": "2138",
+    "hire_rate_pct": "2.12"
+   },
+   {
+    "cohort_month": "2025-05-01 00:00:00",
+    "applications": "24075",
+    "reached_interview": "2412",
+    "hire_rate_pct": "2.33"
+   },
+   {
+    "cohort_month": "2025-06-01 00:00:00",
+    "applications": "23266",
+    "reached_interview": "2334",
+    "hire_rate_pct": "2.05"
+   },
+   {
+    "cohort_month": "2025-07-01 00:00:00",
+    "applications": "22100",
+    "reached_interview": "2194",
+    "hire_rate_pct": "2.21"
+   },
+   {
+    "cohort_month": "2025-08-01 00:00:00",
+    "applications": "23857",
+    "reached_interview": "2281",
+    "hire_rate_pct": "1.99"
+   },
+   {
+    "cohort_month": "2025-09-01 00:00:00",
+    "applications": "23442",
+    "reached_interview": "2329",
+    "hire_rate_pct": "2.24"
+   },
+   {
+    "cohort_month": "2025-10-01 00:00:00",
+    "applications": "23668",
+    "reached_interview": "2280",
+    "hire_rate_pct": "2.16"
+   },
+   {
+    "cohort_month": "2025-11-01 00:00:00",
+    "applications": "22866",
+    "reached_interview": "2208",
+    "hire_rate_pct": "2.18"
+   },
+   {
+    "cohort_month": "2025-12-01 00:00:00",
+    "applications": "15865",
+    "reached_interview": "1566",
+    "hire_rate_pct": "2.21"
+   }
+  ],
+  "04_source_effectiveness": [
+   {
+    "source": "Referral",
+    "applications": "35373",
+    "hire_rate_pct": "3.59",
+    "hires": "1269"
+   },
+   {
+    "source": "Company Site",
+    "applications": "37510",
+    "hire_rate_pct": "2.71",
+    "hires": "1016"
+   },
+   {
+    "source": "LinkedIn",
+    "applications": "94815",
+    "hire_rate_pct": "2.01",
+    "hires": "1909"
+   },
+   {
+    "source": "Agency",
+    "applications": "17415",
+    "hire_rate_pct": "1.9",
+    "hires": "331"
+   },
+   {
+    "source": "Job Board",
+    "applications": "64887",
+    "hire_rate_pct": "1.37",
+    "hires": "887"
+   }
+  ],
+  "05_skill_gap": [
+   {
+    "name": "SQL",
+    "category": "Data",
+    "jobs_requiring": "1156",
+    "candidates_with": "7437",
+    "supply_per_job": "6.43"
+   },
+   {
+    "name": "Statistics",
+    "category": "Data",
+    "jobs_requiring": "1139",
+    "candidates_with": "7341",
+    "supply_per_job": "6.45"
+   },
+   {
+    "name": "Docker",
+    "category": "DevOps",
+    "jobs_requiring": "1149",
+    "candidates_with": "7459",
+    "supply_per_job": "6.49"
+   },
+   {
+    "name": "JavaScript",
+    "category": "Language",
+    "jobs_requiring": "1154",
+    "candidates_with": "7506",
+    "supply_per_job": "6.5"
+   },
+   {
+    "name": "AWS",
+    "category": "Cloud",
+    "jobs_requiring": "1141",
+    "candidates_with": "7447",
+    "supply_per_job": "6.53"
+   },
+   {
+    "name": "Node.js",
+    "category": "Backend",
+    "jobs_requiring": "1147",
+    "candidates_with": "7500",
+    "supply_per_job": "6.54"
+   },
+   {
+    "name": "Power BI",
+    "category": "Data",
+    "jobs_requiring": "1155",
+    "candidates_with": "7569",
+    "supply_per_job": "6.55"
+   },
+   {
+    "name": "Spark",
+    "category": "Data",
+    "jobs_requiring": "1126",
+    "candidates_with": "7391",
+    "supply_per_job": "6.56"
+   },
+   {
+    "name": "Kafka",
+    "category": "Data",
+    "jobs_requiring": "1158",
+    "candidates_with": "7630",
+    "supply_per_job": "6.59"
+   },
+   {
+    "name": "Python",
+    "category": "Language",
+    "jobs_requiring": "1127",
+    "candidates_with": "7490",
+    "supply_per_job": "6.65"
+   },
+   {
+    "name": "Java",
+    "category": "Language",
+    "jobs_requiring": "1102",
+    "candidates_with": "7330",
+    "supply_per_job": "6.65"
+   },
+   {
+    "name": "Kubernetes",
+    "category": "DevOps",
+    "jobs_requiring": "1118",
+    "candidates_with": "7519",
+    "supply_per_job": "6.73"
+   },
+   {
+    "name": "Deep Learning",
+    "category": "AI",
+    "jobs_requiring": "1119",
+    "candidates_with": "7544",
+    "supply_per_job": "6.74"
+   },
+   {
+    "name": "PostgreSQL",
+    "category": "Data",
+    "jobs_requiring": "1098",
+    "candidates_with": "7440",
+    "supply_per_job": "6.78"
+   },
+   {
+    "name": "FastAPI",
+    "category": "Backend",
+    "jobs_requiring": "1118",
+    "candidates_with": "7587",
+    "supply_per_job": "6.79"
+   },
+   {
+    "name": "Machine Learning",
+    "category": "AI",
+    "jobs_requiring": "1097",
+    "candidates_with": "7467",
+    "supply_per_job": "6.81"
+   },
+   {
+    "name": "TypeScript",
+    "category": "Language",
+    "jobs_requiring": "1107",
+    "candidates_with": "7572",
+    "supply_per_job": "6.84"
+   },
+   {
+    "name": "React",
+    "category": "Frontend",
+    "jobs_requiring": "1073",
+    "candidates_with": "7404",
+    "supply_per_job": "6.9"
+   },
+   {
+    "name": "NLP",
+    "category": "AI",
+    "jobs_requiring": "1110",
+    "candidates_with": "7678",
+    "supply_per_job": "6.92"
+   },
+   {
+    "name": "Excel",
+    "category": "Data",
+    "jobs_requiring": "1089",
+    "candidates_with": "7569",
+    "supply_per_job": "6.95"
+   }
+  ],
+  "06_rank_candidates_per_job": [
+   {
+    "job_id": "1",
+    "full_name": "Meera Kumar",
+    "years_experience": "10",
+    "stage": "rejected",
+    "exp_rank": "1"
+   },
+   {
+    "job_id": "1",
+    "full_name": "Divya Krishnan",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "1",
+    "full_name": "Keerthi Menon",
+    "years_experience": "8",
+    "stage": "hired",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "1",
+    "full_name": "Nila Kumar",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "1",
+    "full_name": "Karthik Pillai",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "1",
+    "full_name": "Priya Das",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "1",
+    "full_name": "Diya Das",
+    "years_experience": "8",
+    "stage": "screened",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "2",
+    "full_name": "Arjun Pillai",
+    "years_experience": "9",
+    "stage": "rejected",
+    "exp_rank": "1"
+   },
+   {
+    "job_id": "2",
+    "full_name": "Surya Menon",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "2",
+    "full_name": "Kavin Singh",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "2",
+    "full_name": "Meera Pillai",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "2",
+    "full_name": "Arjun Sharma",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "2",
+    "full_name": "Priya Das",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "3",
+    "full_name": "Surya Iyer",
+    "years_experience": "11",
+    "stage": "rejected",
+    "exp_rank": "1"
+   },
+   {
+    "job_id": "3",
+    "full_name": "Rohan Verma",
+    "years_experience": "11",
+    "stage": "screened",
+    "exp_rank": "1"
+   },
+   {
+    "job_id": "3",
+    "full_name": "Ananya Anand",
+    "years_experience": "10",
+    "stage": "rejected",
+    "exp_rank": "3"
+   },
+   {
+    "job_id": "4",
+    "full_name": "Sneha Kumar",
+    "years_experience": "12",
+    "stage": "rejected",
+    "exp_rank": "1"
+   },
+   {
+    "job_id": "4",
+    "full_name": "Nila Joshi",
+    "years_experience": "10",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "4",
+    "full_name": "Revathi Joshi",
+    "years_experience": "10",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "5",
+    "full_name": "Rohan Menon",
+    "years_experience": "9",
+    "stage": "rejected",
+    "exp_rank": "1"
+   },
+   {
+    "job_id": "5",
+    "full_name": "Nila Pillai",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "5",
+    "full_name": "Keerthi Verma",
+    "years_experience": "8",
+    "stage": "screened",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "5",
+    "full_name": "Rohan Iyer",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "5",
+    "full_name": "Kavin Nair",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   },
+   {
+    "job_id": "5",
+    "full_name": "Aarav Verma",
+    "years_experience": "8",
+    "stage": "rejected",
+    "exp_rank": "2"
+   }
+  ],
+  "07_rolling_applications": [
+   {
+    "day": "2025-01-01",
+    "apps": "14",
+    "rolling_7d": "14",
+    "apps_7d_ago": "None"
+   },
+   {
+    "day": "2025-01-02",
+    "apps": "32",
+    "rolling_7d": "46",
+    "apps_7d_ago": "None"
+   },
+   {
+    "day": "2025-01-03",
+    "apps": "47",
+    "rolling_7d": "93",
+    "apps_7d_ago": "None"
+   },
+   {
+    "day": "2025-01-04",
+    "apps": "71",
+    "rolling_7d": "164",
+    "apps_7d_ago": "None"
+   },
+   {
+    "day": "2025-01-05",
+    "apps": "81",
+    "rolling_7d": "245",
+    "apps_7d_ago": "None"
+   },
+   {
+    "day": "2025-01-06",
+    "apps": "103",
+    "rolling_7d": "348",
+    "apps_7d_ago": "None"
+   },
+   {
+    "day": "2025-01-07",
+    "apps": "99",
+    "rolling_7d": "447",
+    "apps_7d_ago": "None"
+   },
+   {
+    "day": "2025-01-08",
+    "apps": "122",
+    "rolling_7d": "555",
+    "apps_7d_ago": "14"
+   },
+   {
+    "day": "2025-01-09",
+    "apps": "156",
+    "rolling_7d": "679",
+    "apps_7d_ago": "32"
+   },
+   {
+    "day": "2025-01-10",
+    "apps": "142",
+    "rolling_7d": "774",
+    "apps_7d_ago": "47"
+   },
+   {
+    "day": "2025-01-11",
+    "apps": "188",
+    "rolling_7d": "891",
+    "apps_7d_ago": "71"
+   },
+   {
+    "day": "2025-01-12",
+    "apps": "166",
+    "rolling_7d": "976",
+    "apps_7d_ago": "81"
+   },
+   {
+    "day": "2025-01-13",
+    "apps": "222",
+    "rolling_7d": "1095",
+    "apps_7d_ago": "103"
+   },
+   {
+    "day": "2025-01-14",
+    "apps": "191",
+    "rolling_7d": "1187",
+    "apps_7d_ago": "99"
+   },
+   {
+    "day": "2025-01-15",
+    "apps": "233",
+    "rolling_7d": "1298",
+    "apps_7d_ago": "122"
+   },
+   {
+    "day": "2025-01-16",
+    "apps": "249",
+    "rolling_7d": "1391",
+    "apps_7d_ago": "156"
+   },
+   {
+    "day": "2025-01-17",
+    "apps": "282",
+    "rolling_7d": "1531",
+    "apps_7d_ago": "142"
+   },
+   {
+    "day": "2025-01-18",
+    "apps": "298",
+    "rolling_7d": "1641",
+    "apps_7d_ago": "188"
+   },
+   {
+    "day": "2025-01-19",
+    "apps": "276",
+    "rolling_7d": "1751",
+    "apps_7d_ago": "166"
+   },
+   {
+    "day": "2025-01-20",
+    "apps": "310",
+    "rolling_7d": "1839",
+    "apps_7d_ago": "222"
+   },
+   {
+    "day": "2025-01-21",
+    "apps": "332",
+    "rolling_7d": "1980",
+    "apps_7d_ago": "191"
+   },
+   {
+    "day": "2025-01-22",
+    "apps": "349",
+    "rolling_7d": "2096",
+    "apps_7d_ago": "233"
+   },
+   {
+    "day": "2025-01-23",
+    "apps": "329",
+    "rolling_7d": "2176",
+    "apps_7d_ago": "249"
+   },
+   {
+    "day": "2025-01-24",
+    "apps": "343",
+    "rolling_7d": "2237",
+    "apps_7d_ago": "282"
+   },
+   {
+    "day": "2025-01-25",
+    "apps": "421",
+    "rolling_7d": "2360",
+    "apps_7d_ago": "298"
+   }
+  ],
+  "08_repeat_applicants": [
+   {
+    "bucket": "1",
+    "candidates": "1711",
+    "avg_apps": "1.0",
+    "ever_hired_pct": "2.57"
+   },
+   {
+    "bucket": "2-3",
+    "candidates": "11220",
+    "avg_apps": "2.63",
+    "ever_hired_pct": "5.59"
+   },
+   {
+    "bucket": "4-6",
+    "candidates": "24735",
+    "avg_apps": "4.93",
+    "ever_hired_pct": "10.02"
+   },
+   {
+    "bucket": "7+",
+    "candidates": "11988",
+    "avg_apps": "8.08",
+    "ever_hired_pct": "16.47"
+   }
+  ],
+  "09_offer_acceptance": [
+   {
+    "department": "Data",
+    "offers": "1447",
+    "accepted": "1223",
+    "acceptance_pct": "84.5",
+    "avg_salary": "1602203.0"
+   },
+   {
+    "department": "Operations",
+    "offers": "1467",
+    "accepted": "1213",
+    "acceptance_pct": "82.7",
+    "avg_salary": "1613860.0"
+   },
+   {
+    "department": "Product",
+    "offers": "1516",
+    "accepted": "1250",
+    "acceptance_pct": "82.5",
+    "avg_salary": "1630009.0"
+   },
+   {
+    "department": "Sales",
+    "offers": "1471",
+    "accepted": "1213",
+    "acceptance_pct": "82.5",
+    "avg_salary": "1603324.0"
+   },
+   {
+    "department": "Engineering",
+    "offers": "1401",
+    "accepted": "1132",
+    "acceptance_pct": "80.8",
+    "avg_salary": "1575747.0"
+   },
+   {
+    "department": "Design",
+    "offers": "1467",
+    "accepted": "1180",
+    "acceptance_pct": "80.4",
+    "avg_salary": "1648495.0"
+   }
+  ],
+  "10_recruiter_workload_pareto": [
+   {
+    "name": "Company0487",
+    "apps": "793",
+    "cumulative_pct": "0.3"
+   },
+   {
+    "name": "Company0769",
+    "apps": "738",
+    "cumulative_pct": "0.6"
+   },
+   {
+    "name": "Company0376",
+    "apps": "722",
+    "cumulative_pct": "0.9"
+   },
+   {
+    "name": "Company0705",
+    "apps": "717",
+    "cumulative_pct": "1.2"
+   },
+   {
+    "name": "Company0071",
+    "apps": "713",
+    "cumulative_pct": "1.5"
+   },
+   {
+    "name": "Company0208",
+    "apps": "701",
+    "cumulative_pct": "1.8"
+   },
+   {
+    "name": "Company0026",
+    "apps": "676",
+    "cumulative_pct": "2.0"
+   },
+   {
+    "name": "Company0603",
+    "apps": "669",
+    "cumulative_pct": "2.6"
+   },
+   {
+    "name": "Company0677",
+    "apps": "669",
+    "cumulative_pct": "2.6"
+   },
+   {
+    "name": "Company0292",
+    "apps": "622",
+    "cumulative_pct": "2.8"
+   },
+   {
+    "name": "Company0290",
+    "apps": "613",
+    "cumulative_pct": "3.1"
+   },
+   {
+    "name": "Company0337",
+    "apps": "606",
+    "cumulative_pct": "3.3"
+   },
+   {
+    "name": "Company0218",
+    "apps": "603",
+    "cumulative_pct": "3.5"
+   },
+   {
+    "name": "Company0551",
+    "apps": "601",
+    "cumulative_pct": "3.8"
+   },
+   {
+    "name": "Company0522",
+    "apps": "600",
+    "cumulative_pct": "4.0"
+   },
+   {
+    "name": "Company0256",
+    "apps": "586",
+    "cumulative_pct": "4.3"
+   },
+   {
+    "name": "Company0252",
+    "apps": "583",
+    "cumulative_pct": "4.5"
+   },
+   {
+    "name": "Company0249",
+    "apps": "570",
+    "cumulative_pct": "4.7"
+   },
+   {
+    "name": "Company0254",
+    "apps": "567",
+    "cumulative_pct": "4.9"
+   },
+   {
+    "name": "Company0482",
+    "apps": "560",
+    "cumulative_pct": "5.2"
+   }
+  ]
+ }
+}

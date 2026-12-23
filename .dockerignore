@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!app.py
+!src/**
+!sql/**
+!results/**

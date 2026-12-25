@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest tests -q
+
+  postgres:
+    # Proves the same migrations + analytics SQL run on real PostgreSQL 16,
+    # not just DuckDB. Loads the demo scale, then checks row counts.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hirewise
+          POSTGRES_PASSWORD: hirewise
+          POSTGRES_DB: hirewise
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hirewise -d hirewise"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://hirewise:hirewise@localhost:5432/hirewise
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m src.rebuild --small
+      - name: Verify counts and a mart view on PostgreSQL
+        run: |
+          python - <<'PY'
+          import os, psycopg
+          with psycopg.connect(os.environ["DATABASE_URL"]) as con:
+              apps = con.execute("SELECT COUNT(*) FROM applications").fetchone()[0]
+              funnel = con.execute("SELECT SUM(applications) FROM mart_funnel").fetchone()[0]
+              hires = con.execute(
+                  "SELECT COUNT(*) FROM applications WHERE stage='hired'").fetchone()[0]
+          assert apps == 8000 and funnel == 8000 and hires > 0, (apps, funnel, hires)
+          print("postgres ok:", apps, "applications,", hires, "hires")
+          PY

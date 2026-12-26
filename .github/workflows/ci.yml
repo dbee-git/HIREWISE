@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-full.txt
       - run: python -m pytest tests -q
 
   postgres:
@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-full.txt
       - run: python -m src.rebuild --small
       - name: Verify counts and a mart view on PostgreSQL
         run: |
@@ -53,6 +53,6 @@ jobs:
               funnel = con.execute("SELECT SUM(applications) FROM mart_funnel").fetchone()[0]
               hires = con.execute(
                   "SELECT COUNT(*) FROM applications WHERE stage='hired'").fetchone()[0]
-          assert apps == 8000 and funnel == 8000 and hires > 0, (apps, funnel, hires)
+          assert apps == 25000 and funnel == 25000 and hires > 0, (apps, funnel, hires)
           print("postgres ok:", apps, "applications,", hires, "hires")
           PY
